@@ -25,6 +25,36 @@ export function SearchModal({
 }: SearchModalProps) {
   const [query, setQuery] = useState('');
   const [scope, setScope] = useState<SearchScope>('all');
+   const [recentSearches, setRecentSearches] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem('imstream_master_search_history');
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const saveSearch = (term: string) => {
+    const clean = term.trim();
+    if (clean.length < 2) return;
+    setRecentSearches((prev) => {
+      const next = [
+        clean,
+        ...prev.filter((t) => t.toLowerCase() !== clean.toLowerCase()),
+      ].slice(0, 8);
+      try {
+        localStorage.setItem('imstream_master_search_history', JSON.stringify(next));
+      } catch {}
+      return next;
+    });
+  };
+
+  const clearRecentSearches = () => {
+    setRecentSearches([]);
+    try {
+      localStorage.removeItem('imstream_master_search_history');
+    } catch {}
+  }; 
 
   const scopeCounts = useMemo(() => {
     let live = 0;
@@ -102,6 +132,9 @@ export function SearchModal({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') saveSearch(query);
+          }}
             placeholder={`Master Search across ${playlistName}...`}
             className="flex-1 bg-transparent text-sm sm:text-base text-white placeholder:text-slate-500 focus:outline-none"
           />
@@ -148,7 +181,34 @@ export function SearchModal({
             );
           })}
         </div>
-
+        {/* Recent Searches */}
+        {!query.trim() && recentSearches.length > 0 && (
+          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar border-b border-white/8 bg-[#090B10] px-4 py-2">
+            <span className="text-[11px] font-medium text-slate-400 shrink-0 mr-1">
+              Recent:
+            </span>
+            {recentSearches.map((term) => (
+              <button
+                key={term}
+                type="button"
+                onClick={() => {
+                  setQuery(term);
+                  saveSearch(term);
+                }}
+                className="inline-flex min-h-[30px] items-center rounded-xl bg-[#131722] px-3 py-1 text-xs font-medium text-slate-200 hover:bg-[#1A1F2E] whitespace-nowrap shrink-0"
+              >
+                {term}
+              </button>
+            ))}
+            <button
+              type="button"
+              onClick={clearRecentSearches}
+              className="ml-auto px-2 py-1 text-[11px] font-medium text-slate-400 hover:text-white whitespace-nowrap shrink-0"
+            >
+              Clear
+            </button>
+          </div>
+        )}
         {/* Results */}
         <div className="max-h-[65vh] overflow-y-auto p-3 space-y-4">
           {matchingCategories.length > 0 && (
