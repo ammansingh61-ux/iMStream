@@ -322,6 +322,48 @@ export default function App() {
     completed?: boolean;
     error?: string;
   } | null>(null);
+    useEffect(() => {
+    const keepAwake =
+      isRefreshingPlaylist || Boolean(syncStatus && !syncStatus.completed && !syncStatus.error);
+    if (!keepAwake) return;
+
+    let cancelled = false;
+    let sentinel: { release?: () => Promise<void> } | null = null;
+
+    const requestLock = async () => {
+      try {
+        if ('wakeLock' in navigator && document.visibilityState === 'visible') {
+          const lock = await (
+            navigator as Navigator & {
+              wakeLock: {
+                request: (type: 'screen') => Promise<{ release: () => Promise<void> }>;
+              };
+            }
+          ).wakeLock.request('screen');
+          if (cancelled) {
+            await lock.release?.().catch(() => {});
+          } else {
+            sentinel = lock;
+          }
+        }
+      } catch {}
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible' && !sentinel && !cancelled) {
+        void requestLock();
+      }
+    };
+
+    void requestLock();
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      cancelled = true;
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      void sentinel?.release?.().catch(() => {});
+    };
+  }, [isRefreshingPlaylist, syncStatus?.completed, syncStatus?.error]);
   const syncAbortRef = useRef<AbortController | null>(null);
   const syncDoneTimerRef = useRef<number | null>(null);
   const activePlaylistIdRef = useRef(activePlaylistId);
