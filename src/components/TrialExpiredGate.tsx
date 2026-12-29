@@ -46,7 +46,7 @@ export function TrialExpiredGate({
     licenseConfig.checkoutUrl
   )}`;
   const shortDisplayUrl = licenseConfig.checkoutUrl.replace(/^https?:\/\//i, '');
-  const isAmazonBuild = import.meta.env.VITE_AMAZON_BUILD === 'true';
+  const isAmazonBuild = import.meta.env.VITE_DIRECT_APK_BUILD !== 'true';
   useEffect(() => {
     const timer = window.setTimeout(() => {
       if (allowDismiss) {
