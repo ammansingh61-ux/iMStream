@@ -7,7 +7,7 @@ Repo & Identifiers
 • Main repo: ammansingh61-ux/iMStream (branch main; keep Public until Amazon finishes reviewing Version Code 5, then switch to Private)
 • Standalone public sample playlist repo (always Public): ammansingh61-ux/iMStream-sample
 • Sample M3U URL (use for future tester posts and releases): https://raw.githubusercontent.com/ammansingh61-ux/iMStream-sample/main/sample.m3u
-• Privacy policy URL: https://ammansingh61-ux.github.io/iMStream/privacy.html (on GitHub's free plan, making iMStream private disables GitHub Pages on that repo, so move privacy.html to a public repo with Pages enabled before flipping visibility)
+• Privacy policy URL: https://ammansingh61-ux.github.io/iMStream-sample/privacy.html (hosted in the public iMStream-sample repo with GitHub Pages enabled so flipping iMStream to Private won't break it)
 
 Store Status
 
