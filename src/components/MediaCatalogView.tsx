@@ -89,6 +89,10 @@ export function MediaCatalogView({
   useEffect(() => {
     setVisibleLimit(PAGE_SIZE);
   }, [mode, selectedCategoryId, searchQuery, activePlaylist.id]);
+    useEffect(() => {
+    setSearchQuery('');
+    setCategorySearch('');
+  }, [mode, activePlaylist.id]);
 
   useEffect(() => {
     return () => {
