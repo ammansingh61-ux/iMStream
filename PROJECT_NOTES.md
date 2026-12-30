@@ -33,3 +33,14 @@ Parked Updates
 1. Before applying for Google Play Production (after the 14-day closed testing streak finishes), hide the Gumroad QR code and Open Checkout in Browser button in src/components/TrialExpiredGate.tsx for Google Play builds too, keeping Activate License Key visible.
 2. Add saved Master Search history in localStorage (imstream_master_search_history) as a single row of pill chips across All Sections, Live TV, Movies, and Shows when the search input is empty.
 3. Keep the phone screen awake during playlist updates using a wake-lock helper (paired with native Android FLAG_KEEP_SCREEN_ON) released in finally.
+Recent Updates (December 31, 2026)
+
+• src/components/MediaCatalogView.tsx: Added isMobileCategoriesOpen state (reset on mode or activePlaylist.id change) and a mobile-only (sm:hidden) Categories toggle button above the list so portrait phones get full width for titles and channels. Tapping All, Favorites, or any category auto-closes the drawer; sm: (landscape/tablet/TV) stays side-by-side.
+• .github/workflows/build.yml:
+	• Line 59: Added android:screenOrientation="fullSensor" to .MainActivity in AndroidManifest.xml.
+	• Line 106: Updated the non-TV branch in MainActivity.java from ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED to ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR so phones rotate freely when auto-rotate is enabled while TV devices stay in SCREEN_ORIENTATION_SENSOR_LANDSCAPE.
+
+Pending After Closed Testing & Amazon Review
+
+• Update privacy policy URL in both Google Play Console and Amazon Appstore to the standalone public iMStream-sample GitHub Pages URL.
+• Switch ammansingh61-ux/iMStream from Public to Private once Amazon finishes reviewing Version Code 5 and Google Play closed testing wraps up (keep ammansingh61-ux/iMStream-sample Public permanently).
