@@ -81,6 +81,7 @@ export function MediaCatalogView({
   const [visibleLimit, setVisibleLimit] = useState(PAGE_SIZE);
   const [pinToast, setPinToast] = useState<string | null>(null);
   const [focusedChannelId, setFocusedChannelId] = useState<string | null>(null);
+    const [isMobileCategoriesOpen, setIsMobileCategoriesOpen] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const longPressTimerRef = useRef<number | null>(null);
   const longPressTriggeredRef = useRef(false);
@@ -92,6 +93,7 @@ export function MediaCatalogView({
     useEffect(() => {
     setSearchQuery('');
     setCategorySearch('');
+          setIsMobileCategoriesOpen(false);
   }, [mode, activePlaylist.id]);
 
   useEffect(() => {
@@ -404,15 +406,27 @@ export function MediaCatalogView({
       )}
 
       {/* Forced Two-Column Layout: Left Category Sidebar + Right Content Column */}
-      <div className="flex flex-row items-start gap-3 sm:gap-5">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-start gap-3 sm:gap-5">
+        <button
+          type="button"
+          onClick={() => setIsMobileCategoriesOpen((prev) => !prev)}
+          className="sm:hidden inline-flex items-center justify-between rounded-xl border border-white/10 bg-[#0C0F17] px-3.5 py-2.5 text-xs font-semibold text-white"
+        >
+          <span>{isMobileCategoriesOpen ? 'Hide Categories' : 'Categories'}</span>
+          <span className="font-mono text-[11px] text-slate-400 tabular-nums">
+            {modeCategories.length}
+          </span>
+        </button>
         {/* Left Column: Vertical Scrollable Category Sidebar */}
         <aside
           aria-label={`${viewTitle} Categories`}
           data-tv-categories
-          className={`shrink-0 rounded-2xl border border-white/8 bg-[#0C0F17] p-2 sm:p-3 sticky top-28 scroll-mt-28 ${
+          className={`${
+            isMobileCategoriesOpen ? 'block w-full' : 'hidden'
+          } sm:block shrink-0 rounded-2xl border border-white/8 bg-[#0C0F17] p-2 sm:p-3 sm:sticky sm:top-28 sm:scroll-mt-28 ${
             isTvMode
-              ? 'w-[clamp(220px,22vw,280px)]'
-              : 'w-[144px] sm:w-[170px] lg:w-[210px] xl:w-[240px]'
+              ? 'sm:w-[clamp(220px,22vw,280px)]'
+              : 'sm:w-[170px] lg:w-[210px] xl:w-[240px]'
           }`}
         >
           <div className="mb-2 flex items-center justify-between px-1">
@@ -440,7 +454,10 @@ export function MediaCatalogView({
             <button
               type="button"
               tabIndex={0}
-              onClick={() => onSelectCategoryId('all')}
+                 onClick={() => {
+                  onSelectCategoryId('all');
+                  setIsMobileCategoriesOpen(false);
+                }}
               className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                 effectiveCategoryId === 'all'
                   ? 'bg-blue-600 text-white shadow-sm'
@@ -462,7 +479,10 @@ export function MediaCatalogView({
             <button
               type="button"
               tabIndex={0}
-              onClick={() => onSelectCategoryId('favorites')}
+              onClick={() => {
+  onSelectCategoryId('favorites');
+  setIsMobileCategoriesOpen(false);
+}}
               className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                 effectiveCategoryId === 'favorites'
                   ? 'bg-blue-600 text-white shadow-sm'
@@ -491,7 +511,10 @@ export function MediaCatalogView({
                   key={cat.id}
                   type="button"
                   tabIndex={0}
-                  onClick={() => onSelectCategoryId(cat.id)}
+                  onClick={() => {
+  onSelectCategoryId(cat.id);
+  setIsMobileCategoriesOpen(false);
+}}
                   className={`flex w-full items-center justify-between gap-2 rounded-xl px-2.5 sm:px-3 py-2 text-xs sm:text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
                     active
                       ? 'bg-blue-600 text-white shadow-sm'
@@ -531,7 +554,7 @@ export function MediaCatalogView({
                 <h1 className="truncate font-display text-lg sm:text-xl font-bold tracking-tight text-white">
                   {activeCategoryLabel}
                 </h1>
-                <span className="rounded-lg border border-blue-500/30 bg-blue-500/15 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-blue-300 shrink-0">
+                <span className="rounded-lg border border-blue-500/30 bg-blue-500/15 px-2 py-0.5 font-mono text-xs font-semibold tabular-nums text-blue-300">
                   {filteredItems.length}
                 </span>
               </div>
