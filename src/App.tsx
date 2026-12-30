@@ -2095,37 +2095,25 @@ export default function App() {
             </div>
           ) : (
             <div
-              className={`w-full rounded-2xl border border-blue-500/35 bg-[#0D1320]/95 px-4 py-3 text-xs text-blue-100 shadow-2xl backdrop-blur-md space-y-2 ${
-                isAutoTvMode ? 'max-w-none' : 'mx-auto max-w-lg md:max-w-none'
-              }`}
+              title={syncStatus.stage}
+              className="ml-auto inline-flex items-center gap-2 rounded-full border border-blue-500/35 bg-[#0D1320]/95 px-3 py-1.5 text-xs text-blue-100 shadow-xl backdrop-blur-md"
             >
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2 min-w-0">
-                  <Loader2 className="h-4 w-4 animate-spin shrink-0 text-blue-400" />
-                  <span className="truncate font-bold text-sm">
-                    {syncStatus.stage} · {syncStatus.percent}%
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleCancelBackgroundSync}
-                  className="shrink-0 rounded-lg border border-blue-400/30 bg-blue-600/20 px-2.5 py-1 text-xs font-semibold text-blue-100 hover:bg-blue-600/35"
-                >
-                  Cancel
-                </button>
-              </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-white/10">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-blue-500 to-cyan-400 transition-all duration-300"
-                  style={{ width: `${Math.max(4, Math.min(100, syncStatus.percent))}%` }}
-                />
-              </div>
+              <Loader2 className="h-3.5 w-3.5 animate-spin shrink-0 text-blue-400" />
+              <span className="font-semibold tabular-nums">
+                {syncStatus.percent}%
+              </span>
+              <button
+                type="button"
+                onClick={handleCancelBackgroundSync}
+                aria-label="Cancel sync"
+                className="rounded-full p-0.5 text-blue-200/80 hover:bg-blue-600/30 hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
             </div>
           )}
         </div>
       )}
-
-      {/* Main app layout wrapper - hidden while Video Player is active so nothing bleeds through */}
       <div
         style={{
           paddingLeft: 'env(safe-area-inset-left)',
