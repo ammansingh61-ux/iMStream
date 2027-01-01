@@ -178,6 +178,14 @@ function moveInRows(
         getFocusable(sidebar)[0];
       setTvFocus(target);
     }
+      } else if ((dir === 'ArrowDown' || dir === 'ArrowUp') && active.closest('[data-tv-channels]')) {
+    const container = active.closest<HTMLElement>('[data-tv-channels]')!;
+    const items = getFocusable(container);
+    const idx = items.indexOf(active);
+    const nextIdx = dir === 'ArrowDown' ? idx + 1 : idx - 1;
+    if (idx !== -1 && nextIdx >= 0 && nextIdx < items.length) {
+      setTvFocus(items[nextIdx]);
+    }
   } else if (dir === 'ArrowDown' && rowIdx < rows.length - 1) {
     const nextRow = rows[rowIdx + 1];
     const nextParent = nextRow[0].closest<HTMLElement>('[data-tv-row]');
