@@ -671,14 +671,14 @@ export function HomeView({
               Full EPG List
             </button>
           </div>
-          <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#0B0E15] divide-y divide-white/8">
+          <div className="space-y-2 rounded-2xl border border-white/12 bg-[#0B0E15] p-2">
             {livePreviewItems.slice(0, 12).map((ch, idx) => (
               <button
                 key={ch.id}
                 type="button"
                 tabIndex={0}
                 onClick={() => onPlayMedia(ch)}
-                className="w-full flex items-center gap-3 sm:gap-4 px-4 py-3 text-left transition-colors hover:bg-[#151D2E] focus:bg-[#151D2E] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-sky-400"
+                className="w-full flex items-center gap-3 sm:gap-4 rounded-xl px-4 py-3 text-left transition-colors hover:bg-[#151D2E] focus:bg-[#151D2E] focus:outline-none focus:ring-2 focus:ring-white"
               >
                 <span className="w-9 font-mono text-xs font-bold text-sky-400 tabular-nums shrink-0">
                   {String(ch.channelNumber ?? idx + 1).padStart(3, '0')}
