@@ -149,6 +149,20 @@ jobs:
                       }
                   }
               }
+          @Override public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+            if (NativePlayerPlugin.isPlayingNow && getBridge() != null && getBridge().getWebView() != null) {
+              int code = event.getKeyCode();
+              if (code == android.view.KeyEvent.KEYCODE_DPAD_UP
+                  || code == android.view.KeyEvent.KEYCODE_DPAD_DOWN
+                  || code == android.view.KeyEvent.KEYCODE_DPAD_LEFT
+                  || code == android.view.KeyEvent.KEYCODE_DPAD_RIGHT
+                  || code == android.view.KeyEvent.KEYCODE_DPAD_CENTER
+                  || code == android.view.KeyEvent.KEYCODE_ENTER) {
+                return getBridge().getWebView().dispatchKeyEvent(event);
+              }
+            }
+            return super.dispatchKeyEvent(event);
+          }          
           }
           EOF
           cat << 'EOF' > android/app/src/main/java/com/imstream/mediaplayer/NativePlayerPlugin.java
