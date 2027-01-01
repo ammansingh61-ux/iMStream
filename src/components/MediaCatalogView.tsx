@@ -663,7 +663,7 @@ export function MediaCatalogView({
               interfaceLayout === 'tivimate_grid' ? (
                 /* Classic Dark Tivimate Split-Screen Channel List + EPG Preview Panel */
                 <div className={isTvMode ? 'grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)] gap-4 items-start' : ''}>
-            <div className="space-y-1.5 rounded-2xl border border-white/12 bg-[#0A0D14] p-2">
+            <div data-tv-channels className="space-y-1.5 rounded-2xl border border-white/12 bg-[#0A0D14] p-2">
                     {displayedItems.map((item, idx) => {
                       const isFav = favorites.has(item.id);
                       const isSelected = activeEpgChannel?.id === item.id;
