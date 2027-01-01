@@ -103,9 +103,7 @@ jobs:
                           ic.hide(WindowInsetsCompat.Type.systemBars());
                       }
                   } else {
-                                    if (savedInstanceState == null) {
-                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
-              }
+          setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
                   }
                   if (getBridge() != null && getBridge().getWebView() != null) {
                       WebView wv = getBridge().getWebView();
