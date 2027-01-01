@@ -2625,16 +2625,18 @@ export function VideoPlayerModal({
         togglePlay();
       } else if ((e.key === 'ArrowLeft' || e.key.toLowerCase() === 'j') && canSeekVod) {
         e.preventDefault();
+        e.stopPropagation();    
         seekBy(-10);
       } else if ((e.key === 'ArrowRight' || e.key.toLowerCase() === 'l') && canSeekVod) {
         e.preventDefault();
+        e.stopPropagation();        
         seekBy(10);
       } else if (e.key === 'ArrowLeft' && !canSeekVod && hasPrev) {
         e.preventDefault();
-        onSwitchChannel(channelQueue[currentIdx - 1]);
+        e.stopPropagation();       onSwitchChannel(channelQueue[currentIdx - 1]);
       } else if (e.key === 'ArrowRight' && !canSeekVod && hasNext) {
         e.preventDefault();
-        onSwitchChannel(channelQueue[currentIdx + 1]);
+        e.stopPropagation();        onSwitchChannel(channelQueue[currentIdx + 1]);
       } else if (e.key.toLowerCase() === 'm') {
         toggleMute();
       } else if (e.key.toLowerCase() === 'f') {
@@ -2643,14 +2645,16 @@ export function VideoPlayerModal({
         stopPlayback();
       } else if (e.key === 'ArrowUp' && hasPrev) {
         e.preventDefault();
-        onSwitchChannel(channelQueue[currentIdx - 1]);
+        e.stopPropagation();
+       onSwitchChannel(channelQueue[currentIdx - 1]);
       } else if (e.key === 'ArrowDown' && hasNext) {
         e.preventDefault();
+        e.stopPropagation();
         onSwitchChannel(channelQueue[currentIdx + 1]);
       }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
   }, [
     canSeekVod,
     channelQueue,
