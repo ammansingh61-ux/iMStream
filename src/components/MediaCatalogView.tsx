@@ -663,7 +663,7 @@ export function MediaCatalogView({
               interfaceLayout === 'tivimate_grid' ? (
                 /* Classic Dark Tivimate Split-Screen Channel List + EPG Preview Panel */
                 <div className={isTvMode ? 'grid grid-cols-1 lg:grid-cols-[minmax(0,1.35fr)_minmax(260px,0.65fr)] gap-4 items-start' : ''}>
-                  <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#0A0D14] divide-y divide-white/8">
+            <div className="space-y-1.5 rounded-2xl border border-white/12 bg-[#0A0D14] p-2">
                     {displayedItems.map((item, idx) => {
                       const isFav = favorites.has(item.id);
                       const isSelected = activeEpgChannel?.id === item.id;
@@ -688,7 +688,7 @@ export function MediaCatalogView({
                             onPointerLeave={cancelLongPress}
                             onPointerCancel={cancelLongPress}
                             onClick={() => handleItemAction(item)}
-                            className="flex flex-1 min-w-0 items-center gap-3 text-left rounded-lg px-1 py-1 focus:outline-none focus:ring-2 focus:ring-sky-400"
+                      className="flex flex-1 min-w-0 items-center gap-3 text-left rounded-xl px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-white"
                           >
                             <span className="font-mono text-xs font-bold text-sky-400 tabular-nums w-8 text-right shrink-0">
                               {item.channelNumber ?? idx + 1}
@@ -949,7 +949,7 @@ export function MediaCatalogView({
                         e.preventDefault();
                         triggerFavoritePin(item);
                       }}
-                      className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/8 bg-[#0E1119] transition-colors hover:border-blue-500/40"
+                    className="group relative flex flex-col rounded-2xl border border-white/8 bg-[#0E1119] transition-colors hover:border-blue-500/40"
                     >
                       <button
                         type="button"
@@ -959,7 +959,7 @@ export function MediaCatalogView({
                         onPointerLeave={cancelLongPress}
                         onPointerCancel={cancelLongPress}
                         onClick={() => handleItemAction(item)}
-                        className="relative aspect-[3/4] w-full text-left overflow-hidden rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500"
+                      className="relative aspect-[3/4] w-full text-left overflow-hidden rounded-2xl focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#0E1119]"
                       >
                         <MediaArtwork
                           src={item.poster || item.logo || item.backdrop}
