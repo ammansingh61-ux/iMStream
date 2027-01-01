@@ -1912,7 +1912,8 @@ export function VideoPlayerModal({
   const toggleFullscreen = useCallback(async () => {
     const el = containerRef.current;
     if (!el) return;
-    if (!document.fullscreenElement && !landscapeForced) {
+    const isCurrentlyLandscape = window.innerWidth > window.innerHeight;
+    if (!isCurrentlyLandscape) {
       setLandscapeForced(true);
       await lockNativeOrientation('landscape');
       if (!Capacitor.isNativePlatform()) {
@@ -1921,7 +1922,7 @@ export function VideoPlayerModal({
     } else {
       setLandscapeForced(false);
       if (!detectIsTVDevice()) {
-        await lockNativeOrientation('unlock');
+        await lockNativeOrientation('portrait');
       }
       if (document.fullscreenElement) {
         await document.exitFullscreen().catch(() => {});
