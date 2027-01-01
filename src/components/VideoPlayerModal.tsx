@@ -1915,7 +1915,9 @@ export function VideoPlayerModal({
     if (!document.fullscreenElement && !landscapeForced) {
       setLandscapeForced(true);
       await lockNativeOrientation('landscape');
-      await el.requestFullscreen().catch(() => {});
+      if (!Capacitor.isNativePlatform()) {
+        await el.requestFullscreen().catch(() => {});
+      }
     } else {
       setLandscapeForced(false);
       if (!detectIsTVDevice()) {
