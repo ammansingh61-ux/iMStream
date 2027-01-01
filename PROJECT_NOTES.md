@@ -44,3 +44,12 @@ Pending After Closed Testing & Amazon Review
 
 • Update privacy policy URL in both Google Play Console and Amazon Appstore to the standalone public iMStream-sample GitHub Pages URL.
 • Switch ammansingh61-ux/iMStream from Public to Private once Amazon finishes reviewing Version Code 5 and Google Play closed testing wraps up (keep ammansingh61-ux/iMStream-sample Public permanently).
+Recent Updates (January 1, 2027)
+
+• src/components/HomeView.tsx (lines 674, 681): Removed overflow-hidden on the EPG Live Channel Guide container (p-2, space-y-2) and applied rounded white focus rings (focus:outline-none focus:ring-2 focus:ring-white) so all four sides of the focus box show cleanly.
+• src/components/MediaCatalogView.tsx:
+	• Lines 666, 691: Added data-tv-channels, removed overflow-hidden, and applied rounded white focus rings to Live TV channel rows.
+	• Lines 952, 962: Removed overflow-hidden on the poster card wrapper and added focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#0E1119] so Movies and TV Shows poster cards display a crisp white focus box.
+• src/utils/tvSpatialNav.ts (lines 181–212): Scoped ArrowDown / ArrowUp inside [data-tv-channels] only when a next/previous channel exists (so pressing ArrowUp on the first channel falls through to Filter channels... / Search), and added column-aware .grid stepping so ArrowDown / ArrowUp moves smoothly across rows of Movies and TV Shows poster cards.
+• src/components/VideoPlayerModal.tsx (lines 2619–2651): Updated playback keydown handling so ArrowLeft / ArrowRight seeks -10s / +10s when canSeekVod is true or switches previous/next channel on Live TV (!canSeekVod), and ArrowUp / ArrowDown switches previous/next channel without pressing OK first.
+• src/services/licenseService.ts (lines 173–176): Passed { product_id: productId, license_key: licenseKey.trim() } as a plain object to CapacitorHttp.post in verifyGumroadLicenseRequest (DEFAULT_MASTER_UNLOCK_CODE remains '').
