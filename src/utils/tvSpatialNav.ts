@@ -178,14 +178,38 @@ function moveInRows(
         getFocusable(sidebar)[0];
       setTvFocus(target);
     }
-      } else if ((dir === 'ArrowDown' || dir === 'ArrowUp') && active.closest('[data-tv-channels]')) {
-    const container = active.closest<HTMLElement>('[data-tv-channels]')!;
-    const items = getFocusable(container);
-    const idx = items.indexOf(active);
-    const nextIdx = dir === 'ArrowDown' ? idx + 1 : idx - 1;
-    if (idx !== -1 && nextIdx >= 0 && nextIdx < items.length) {
-      setTvFocus(items[nextIdx]);
-    }
+  } else if (
+    (dir === 'ArrowDown' || dir === 'ArrowUp') &&
+    active.closest('[data-tv-channels]') &&
+    (() => {
+      const items = getFocusable(active.closest<HTMLElement>('[data-tv-channels]')!);
+      const nextIdx = items.indexOf(active) + (dir === 'ArrowDown' ? 1 : -1);
+      return nextIdx >= 0 && nextIdx < items.length;
+    })()
+  ) {
+    const items = getFocusable(active.closest<HTMLElement>('[data-tv-channels]')!);
+    const nextIdx = items.indexOf(active) + (dir === 'ArrowDown' ? 1 : -1);
+    setTvFocus(items[nextIdx]);
+  } else if (
+    (dir === 'ArrowDown' || dir === 'ArrowUp') &&
+    active.closest('.grid') &&
+    (() => {
+      const grid = active.closest<HTMLElement>('.grid')!;
+      const cards = getFocusable(grid);
+      const idx = cards.indexOf(active);
+      if (idx === -1 || cards.length <= 3) return false;
+      const top0 = cards[0].getBoundingClientRect().top;
+      const cols = Math.max(1, cards.filter((el) => Math.abs(el.getBoundingClientRect().top - top0) < 12).length);
+      const nextIdx = idx + (dir === 'ArrowDown' ? cols : -cols);
+      return nextIdx >= 0 && nextIdx < cards.length;
+    })()
+  ) {
+    const grid = active.closest<HTMLElement>('.grid')!;
+    const cards = getFocusable(grid);
+    const top0 = cards[0].getBoundingClientRect().top;
+    const cols = Math.max(1, cards.filter((el) => Math.abs(el.getBoundingClientRect().top - top0) < 12).length);
+    const nextIdx = cards.indexOf(active) + (dir === 'ArrowDown' ? cols : -cols);
+    setTvFocus(cards[nextIdx]);
   } else if (dir === 'ArrowDown' && rowIdx < rows.length - 1) {
     const nextRow = rows[rowIdx + 1];
     const nextParent = nextRow[0].closest<HTMLElement>('[data-tv-row]');
