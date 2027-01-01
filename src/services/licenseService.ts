@@ -170,7 +170,10 @@ async function verifyGumroadLicenseRequest(
           'Content-Type': 'application/x-www-form-urlencoded',
           Accept: 'application/json',
         },
-        data: formBody,
+      data: {
+        product_id: productId,
+        license_key: licenseKey.trim(),
+      },
       });
       if (nativeRes.data && typeof nativeRes.data === 'object') {
         return nativeRes.data as GumroadVerifyResponse;
