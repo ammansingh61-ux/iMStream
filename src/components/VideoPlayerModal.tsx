@@ -2616,7 +2616,7 @@ export function VideoPlayerModal({
       }
 
       // When a player icon/button is focused on Fire Stick, let Arrow keys move the blue focus box freely
-      if (isControlFocused && (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+      if (isControlFocused && activeTag !== 'button' && (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
         return;
       }
 
@@ -2629,6 +2629,12 @@ export function VideoPlayerModal({
       } else if ((e.key === 'ArrowRight' || e.key.toLowerCase() === 'l') && canSeekVod) {
         e.preventDefault();
         seekBy(10);
+      } else if (e.key === 'ArrowLeft' && !canSeekVod && hasPrev) {
+        e.preventDefault();
+        onSwitchChannel(channelQueue[currentIdx - 1]);
+      } else if (e.key === 'ArrowRight' && !canSeekVod && hasNext) {
+        e.preventDefault();
+        onSwitchChannel(channelQueue[currentIdx + 1]);
       } else if (e.key.toLowerCase() === 'm') {
         toggleMute();
       } else if (e.key.toLowerCase() === 'f') {
