@@ -83,6 +83,7 @@ jobs:
           import com.getcapacitor.BridgeActivity;
           import com.getcapacitor.BridgeWebViewClient;
           public class MainActivity extends BridgeActivity {
+          private static boolean orientationInitialized = false;
               private boolean isTvDevice() {
                   PackageManager pm = getPackageManager();
                   return pm.hasSystemFeature("amazon.hardware.fire_tv")
@@ -103,7 +104,10 @@ jobs:
                           ic.hide(WindowInsetsCompat.Type.systemBars());
                       }
                   } else {
-          setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
+                        if (!orientationInitialized) {
+                orientationInitialized = true;
+                setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR);
+              }
                   }
                   if (getBridge() != null && getBridge().getWebView() != null) {
                       WebView wv = getBridge().getWebView();
