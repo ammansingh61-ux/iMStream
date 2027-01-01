@@ -152,17 +152,27 @@ jobs:
           @Override public boolean dispatchKeyEvent(android.view.KeyEvent event) {
             if (NativePlayerPlugin.isPlayingNow && getBridge() != null && getBridge().getWebView() != null) {
               int code = event.getKeyCode();
-              if (code == android.view.KeyEvent.KEYCODE_DPAD_UP
-                  || code == android.view.KeyEvent.KEYCODE_DPAD_DOWN
-                  || code == android.view.KeyEvent.KEYCODE_DPAD_LEFT
-                  || code == android.view.KeyEvent.KEYCODE_DPAD_RIGHT
-                  || code == android.view.KeyEvent.KEYCODE_DPAD_CENTER
-                  || code == android.view.KeyEvent.KEYCODE_ENTER) {
-                return getBridge().getWebView().dispatchKeyEvent(event);
+              String jsKey = null;
+              if (code == android.view.KeyEvent.KEYCODE_DPAD_UP) jsKey = "ArrowUp";
+              else if (code == android.view.KeyEvent.KEYCODE_DPAD_DOWN) jsKey = "ArrowDown";
+              else if (code == android.view.KeyEvent.KEYCODE_DPAD_LEFT) jsKey = "ArrowLeft";
+              else if (code == android.view.KeyEvent.KEYCODE_DPAD_RIGHT) jsKey = "ArrowRight";
+              else if (code == android.view.KeyEvent.KEYCODE_DPAD_CENTER || code == android.view.KeyEvent.KEYCODE_ENTER) jsKey = "Enter";
+              if (jsKey != null) {
+                if (event.getAction() == android.view.KeyEvent.ACTION_DOWN) {
+                  final String k = jsKey;
+                  getBridge().getWebView().post(() ->
+                    getBridge().getWebView().evaluateJavascript(
+                      "window.dispatchEvent(new KeyboardEvent('keydown',{key:'" + k + "',bubbles:true,cancelable:true}));",
+                      null
+                    )
+                  );
+                }
+                return true;
               }
             }
             return super.dispatchKeyEvent(event);
-          }          
+          }
           }
           EOF
           cat << 'EOF' > android/app/src/main/java/com/imstream/mediaplayer/NativePlayerPlugin.java
