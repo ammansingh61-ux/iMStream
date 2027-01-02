@@ -2704,20 +2704,6 @@ export function VideoPlayerModal({
         return;
       }
         if (
-        showHud &&
-        (e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 23)
-      ) {
-        const cur = document.activeElement as HTMLElement | null;
-        if (cur && cur.tagName === 'BUTTON') {
-          e.preventDefault();
-          e.stopPropagation();
-          e.stopImmediatePropagation();
-          cur.click();
-          revealHud();
-          return;
-        }
-            }
-        if (
         e.key === 'ArrowLeft' ||
         e.key === 'ArrowRight' ||
         e.key === 'ArrowUp' ||
