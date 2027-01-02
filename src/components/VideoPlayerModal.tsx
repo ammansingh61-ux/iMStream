@@ -2717,8 +2717,8 @@ export function VideoPlayerModal({
           const root: ParentNode =
             dlgs.length > 0 ? dlgs[dlgs.length - 1] : document;
           const btns = Array.from(
-            root.querySelectorAll<HTMLButtonElement>('button')
-          ).filter((b) => b.offsetParent !== null && !b.disabled);
+                        root.querySelectorAll<HTMLElement>('button, select')
+          ).filter((b) => b.offsetParent !== null && !(b as HTMLButtonElement).disabled);
           if (btns.length > 0) {
             const cur = document.activeElement as HTMLButtonElement;
             const idx = btns.indexOf(cur);
