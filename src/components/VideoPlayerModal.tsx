@@ -2662,6 +2662,20 @@ export function VideoPlayerModal({
         return;
       }
         if (
+        showHud &&
+        (e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 23)
+      ) {
+        const cur = document.activeElement as HTMLElement | null;
+        if (cur && cur.tagName === 'BUTTON') {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          cur.click();
+          revealHud();
+          return;
+        }
+            }
+        if (
         e.key === 'ArrowLeft' ||
         e.key === 'ArrowRight' ||
         e.key === 'ArrowUp' ||
@@ -2675,14 +2689,34 @@ export function VideoPlayerModal({
             document.querySelectorAll<HTMLButtonElement>('button')
           ).filter((b) => b.offsetParent !== null && !b.disabled);
           if (btns.length > 0) {
-            const idx = btns.indexOf(
-              document.activeElement as HTMLButtonElement
-            );
-            const delta =
-              e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
-            const next =
-              idx === -1 ? 0 : (idx + delta + btns.length) % btns.length;
-            btns[next].focus();
+            const cur = document.activeElement as HTMLButtonElement;
+            const idx = btns.indexOf(cur);
+            if (idx === -1) {
+              btns[0].focus();
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+              const delta = e.key === 'ArrowRight' ? 1 : -1;
+              btns[(idx + delta + btns.length) % btns.length].focus();
+            } else {
+              const r = cur.getBoundingClientRect();
+              const cx = r.left + r.width / 2;
+              const cy = r.top + r.height / 2;
+              const down = e.key === 'ArrowDown';
+              let best: HTMLButtonElement | null = null;
+              let bestScore = Infinity;
+              for (const b of btns) {
+                if (b === cur) continue;
+                const br = b.getBoundingClientRect();
+                const dy = br.top + br.height / 2 - cy;
+                if (down ? dy <= 12 : dy >= -12) continue;
+                const dx = Math.abs(br.left + br.width / 2 - cx);
+                const score = Math.abs(dy) + dx * 2;
+                if (score < bestScore) {
+                  bestScore = score;
+                  best = b;
+                }
+              }
+              if (best) best.focus();
+            }
             revealHud();
           }
           return;
