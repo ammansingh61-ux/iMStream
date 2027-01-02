@@ -199,6 +199,7 @@ export function useDpadNavigation(disabled: boolean, onBack?: () => void) {
         }
         return;
       }
+      if (document.querySelector('[data-video-player-open="true"]')) return;
 
       if (
         e.key === 'ArrowUp' ||
