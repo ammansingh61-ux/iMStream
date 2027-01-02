@@ -2713,8 +2713,11 @@ export function VideoPlayerModal({
         e.stopPropagation();
         e.stopImmediatePropagation();
         if (showHud) {
+          const dlgs = document.querySelectorAll('[role="dialog"]');
+          const root: ParentNode =
+            dlgs.length > 0 ? dlgs[dlgs.length - 1] : document;
           const btns = Array.from(
-            document.querySelectorAll<HTMLButtonElement>('button')
+            root.querySelectorAll<HTMLButtonElement>('button')
           ).filter((b) => b.offsetParent !== null && !b.disabled);
           if (btns.length > 0) {
             const cur = document.activeElement as HTMLButtonElement;
