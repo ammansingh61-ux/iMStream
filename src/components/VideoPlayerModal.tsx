@@ -2729,26 +2729,29 @@ export function VideoPlayerModal({
               const cx = r.left + r.width / 2;
               const cy = r.top + r.height / 2;
               const down = e.key === 'ArrowDown';
-              let best: HTMLButtonElement | null = null;
-              let bestScore = Infinity;
-              for (const b of btns) {
-                if (b === cur) continue;
-                const br = b.getBoundingClientRect();
-                const dy = br.top + br.height / 2 - cy;
-                if (down ? dy <= 12 : dy >= -12) continue;
-                const dx = Math.abs(br.left + br.width / 2 - cx);
-                const score = Math.abs(dy) + dx * 2;
-                if (score < bestScore) {
-                  bestScore = score;
-                  best = b;
-                }
+              const cands = btns
+                .filter((b) => b !== cur)
+                .map((b) => {
+                  const br = b.getBoundingClientRect();
+                  return {
+                    b,
+                    dy: br.top + br.height / 2 - cy,
+                    dx: Math.abs(br.left + br.width / 2 - cx),
+                  };
+                })
+                .filter((c) => (down ? c.dy > 24 : c.dy < -24));
+              if (cands.length > 0) {
+                const minDy = Math.min(...cands.map((c) => Math.abs(c.dy)));
+                const row = cands.filter((c) => Math.abs(c.dy) - minDy <= 50);
+                row.sort((a, b) => a.dx - b.dx);
+                row[0].b.focus();
               }
-              if (best) best.focus();
             }
             revealHud();
           }
           return;
         }
+        if (e.key === 'ArrowUp' || e.key === 'ArrowDown') return;
       }
 
       // When a player icon/button is focused on Fire Stick, let Arrow keys move the blue focus box freely
