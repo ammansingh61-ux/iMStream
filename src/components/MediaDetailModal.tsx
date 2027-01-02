@@ -90,7 +90,8 @@ export function MediaDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Close details"
-            className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-xl bg-black/60 text-white backdrop-blur-md hover:bg-black/80"
+            style={{ position: 'absolute', top: 16, right: 16, zIndex: 20 }}
+            className="flex h-10 w-10 items-center justify-center rounded-xl bg-black/60 text-white backdrop-blur-md hover:bg-black/80"
           >
             <X className="h-5 w-5" />
           </button>
