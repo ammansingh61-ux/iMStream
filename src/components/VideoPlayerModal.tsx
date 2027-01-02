@@ -2645,7 +2645,14 @@ export function VideoPlayerModal({
             setSubSearchOpen(false);
           }
         }
-        return;
+        if (
+          e.key !== 'ArrowLeft' &&
+          e.key !== 'ArrowRight' &&
+          e.key !== 'ArrowUp' &&
+          e.key !== 'ArrowDown'
+        ) {
+          return;
+        }
       }
       if (e.key === 'Escape' || e.key === 'Backspace') {
         e.preventDefault();
@@ -5932,6 +5939,7 @@ if (vw > 0 && vh > 0) {
         {/* "Select tracks" Dialog (Video | Audio | Text tabs — taps apply immediately) */}
         {tracksDialogOpen && (
           <div
+            role="dialog"
             data-player-ui="true"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={(e) => {
