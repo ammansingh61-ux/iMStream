@@ -878,6 +878,16 @@ export function VideoPlayerModal({
       revealHud();
     };
     const onImstreamBack = (ev: Event) => {
+      if (subSearchOpen) {
+        ev.preventDefault();
+        setSubSearchOpen(false);
+        return;
+      }
+      if (tracksDialogOpen) {
+        ev.preventDefault();
+        setTracksDialogOpen(false);
+        return;
+      }
       if (showHud) {
         ev.preventDefault();
         if (hudTimerRef.current) {
@@ -895,7 +905,7 @@ export function VideoPlayerModal({
       window.removeEventListener('keydown', onRemoteKey, true);
       window.removeEventListener('imstream-back', onImstreamBack);
     };
-  }, [onClose, revealHud, showHud]);
+  }, [onClose, revealHud, showHud, subSearchOpen, tracksDialogOpen]);
   // Live EPG clock ticker (updates program progress bar every 30s)
   useEffect(() => {
     const id = window.setInterval(() => {
