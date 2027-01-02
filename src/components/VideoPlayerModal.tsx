@@ -2650,7 +2650,7 @@ export function VideoPlayerModal({
         onClose();
         return;
       }
-      if (
+        if (
         e.key === 'ArrowLeft' ||
         e.key === 'ArrowRight' ||
         e.key === 'ArrowUp' ||
@@ -2659,6 +2659,23 @@ export function VideoPlayerModal({
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
+        if (showHud) {
+          const btns = Array.from(
+            document.querySelectorAll<HTMLButtonElement>('button')
+          ).filter((b) => b.offsetParent !== null && !b.disabled);
+          if (btns.length > 0) {
+            const idx = btns.indexOf(
+              document.activeElement as HTMLButtonElement
+            );
+            const delta =
+              e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+            const next =
+              idx === -1 ? 0 : (idx + delta + btns.length) % btns.length;
+            btns[next].focus();
+            revealHud();
+          }
+          return;
+        }
       }
 
       // When a player icon/button is focused on Fire Stick, let Arrow keys move the blue focus box freely
