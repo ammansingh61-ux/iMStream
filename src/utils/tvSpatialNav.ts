@@ -291,9 +291,9 @@ export function initTvSpatialNavigation(): void {
 
   window.addEventListener(
     'keydown',
-    (e: KeyboardEvent) => {
-      const dir = mapDir(e);
-      if (dir) {
+      (e: KeyboardEvent) => {
+        if (document.querySelector('[data-video-player-open="true"]')) return;
+        const dir = mapDir(e);
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
