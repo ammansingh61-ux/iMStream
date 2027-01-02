@@ -330,12 +330,16 @@ useEffect(() => {
             el.offsetParent !== null
           );
         });
-        const firstOption =
-          (section === 'overview'
-            ? visible.find((el) => /\bGeneral\b/i.test((el.textContent || '').trim()))
-            : undefined) || visible[0];
-        firstOption?.focus();
-      }, 60);
+      const firstOption =
+        (section === 'overview'
+          ? visible.find(
+              (el) =>
+                el.tagName === 'BUTTON' &&
+                /\bGeneral\b/i.test((el.textContent || '').trim())
+            )
+          : undefined) || visible[0];
+      firstOption?.focus({ preventScroll: true });
+    }, 180);
       return () => window.clearTimeout(id);
     }, [section]);
   const handleCopyDiagnosticReport = async () => {
