@@ -1963,9 +1963,6 @@ export function VideoPlayerModal({
         try {
           void Promise.resolve(np.setVolume({ level: targetPct })).catch(() => {});
         } catch {}
-        try {
-          void Promise.resolve(np.setVolume({ volume: nextVol })).catch(() => {});
-        } catch {}
       }
     }
   }, [isMuted, volumeLevel]);
