@@ -1925,25 +1925,34 @@ export function VideoPlayerModal({
   const toggleMute = useCallback(() => {
     const nextMuted = !isMuted;
     setIsMuted(nextMuted);
+    const nextVol = nextMuted ? 0 : Math.max(0.1, volumeLevel);
+    document.querySelectorAll<HTMLMediaElement>('video, audio').forEach((m) => {
+      m.muted = nextMuted;
+      m.volume = nextVol;
+    });
     const video = videoRef.current;
     if (video) {
       video.muted = nextMuted;
-      if (!nextMuted && video.volume === 0) {
-        video.volume = Math.max(0.1, volumeLevel);
+      video.volume = nextVol;
+    }
+    if (Capacitor.isNativePlatform()) {
+      const targetPct = nextMuted ? 0 : Math.max(10, Math.round(volumeLevel * 100));
+      const np = NativePlayer as any;
+      if (np && typeof np.setMuted === 'function') {
+        try {
+          void Promise.resolve(np.setMuted({ muted: nextMuted })).catch(() => {});
+        } catch {}
+      }
+      if (np && typeof np.setVolume === 'function') {
+        try {
+          void Promise.resolve(np.setVolume({ level: targetPct })).catch(() => {});
+        } catch {}
+        try {
+          void Promise.resolve(np.setVolume({ volume: nextVol })).catch(() => {});
+        } catch {}
       }
     }
-    if (Capacitor.isNativePlatform() && !multiViewOpen) {
-      const targetPct = nextMuted ? 0 : Math.max(10, Math.round(volumeLevel * 100));
-      try {
-        if (NativePlayer && typeof NativePlayer.setMuted === 'function') {
-          void NativePlayer.setMuted({ muted: nextMuted });
-        }
-        if (NativePlayer && typeof NativePlayer.setVolume === 'function') {
-          void NativePlayer.setVolume({ level: targetPct });
-        }
-      } catch {}
-    }
-  }, [isMuted, multiViewOpen, volumeLevel]);
+  }, [isMuted, volumeLevel]);
 
   const toggleFullscreen = useCallback(async () => {
     const el = containerRef.current;
