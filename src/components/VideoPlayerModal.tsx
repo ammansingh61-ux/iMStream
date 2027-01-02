@@ -847,7 +847,11 @@ export function VideoPlayerModal({
         e.key === 'Escape' ||
         e.key === 'Backspace' ||
         e.key === 'GoBack' ||
-        e.keyCode === 4
+        e.keyCode === 4 ||
+        e.key === 'ArrowLeft' ||
+        e.key === 'ArrowRight' ||
+        e.key === 'ArrowUp' ||
+        e.key === 'ArrowDown'
       ) {
         return;
       }
