@@ -1892,21 +1892,26 @@ export function VideoPlayerModal({
   );
 
   const toggleMute = useCallback(() => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    const video = videoRef.current;
+    if (video) {
+      video.muted = nextMuted;
+      if (!nextMuted && video.volume === 0) {
+        video.volume = Math.max(0.1, volumeLevel);
+      }
+    }
     if (Capacitor.isNativePlatform() && !multiViewOpen) {
-      const nextMuted = !isMuted;
-      setIsMuted(nextMuted);
       const targetPct = nextMuted ? 0 : Math.max(10, Math.round(volumeLevel * 100));
       try {
+        if (NativePlayer && typeof NativePlayer.setMuted === 'function') {
+          void NativePlayer.setMuted({ muted: nextMuted });
+        }
         if (NativePlayer && typeof NativePlayer.setVolume === 'function') {
           void NativePlayer.setVolume({ level: targetPct });
         }
       } catch {}
-      return;
     }
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
   }, [isMuted, multiViewOpen, volumeLevel]);
 
   const toggleFullscreen = useCallback(async () => {
