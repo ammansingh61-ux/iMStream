@@ -311,11 +311,17 @@ export function initTvSpatialNavigation(): void {
         e.keyCode === 13 ||
         e.keyCode === 23
       ) {
-        if (currentEl && isVisible(currentEl)) {
+        const activeEl = document.activeElement as HTMLElement | null;
+        const targetEl =
+          activeEl && activeEl !== document.body && isVisible(activeEl)
+            ? activeEl
+            : currentEl;
+        if (targetEl && isVisible(targetEl)) {
+          currentEl = targetEl;
           e.preventDefault();
           e.stopPropagation();
           e.stopImmediatePropagation();
-          currentEl.click();
+          targetEl.click();
         }
       }
     },
