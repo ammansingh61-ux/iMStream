@@ -1989,9 +1989,11 @@ export default function App() {
     let removeBackListener: (() => void) | undefined;
 
     try {
-      const listenerPromise = CapacitorApp.addListener('backButton', () => {
-        backActionRef.current();
-      });
+          const listenerPromise = CapacitorApp.addListener('backButton', () => {
+          const ev = new Event('imstream-back', { cancelable: true });
+          if (!window.dispatchEvent(ev)) return;
+          backActionRef.current();
+        });
       void listenerPromise.then((handle) => {
         removeBackListener = () => void handle.remove();
       });
