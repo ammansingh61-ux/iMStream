@@ -833,22 +833,29 @@ export function VideoPlayerModal({
     }, 3200);
   }, []);
 
-    const revealHud = useCallback(() => {
+  const revealHud = useCallback(() => {
     setShowHud(true);
     if (hudTimerRef.current) window.clearTimeout(hudTimerRef.current);
-    const delay = document.documentElement.classList.contains('tv-mode') ? 10000 : 4000;
     hudTimerRef.current = window.setTimeout(() => {
       setShowHud(false);
-    }, delay);
+    }, 10000);
   }, []);
 
   useEffect(() => {
-    if (!document.documentElement.classList.contains('tv-mode')) return;
-    const onRemoteKey = () => revealHud();
+    const onRemoteKey = (e: KeyboardEvent) => {
+      if (
+        e.key === 'Escape' ||
+        e.key === 'Backspace' ||
+        e.key === 'GoBack' ||
+        e.keyCode === 4
+      ) {
+        return;
+      }
+      revealHud();
+    };
     window.addEventListener('keydown', onRemoteKey, true);
     return () => window.removeEventListener('keydown', onRemoteKey, true);
   }, [revealHud]);
-
   // Live EPG clock ticker (updates program progress bar every 30s)
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -2622,7 +2629,23 @@ export function VideoPlayerModal({
         }
         return;
       }
-
+      if (
+        e.key === 'Escape' ||
+        e.key === 'Backspace' ||
+        e.key === 'GoBack' ||
+        e.keyCode === 4
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        if (showHud) {
+          if (hudTimerRef.current) window.clearTimeout(hudTimerRef.current);
+          setShowHud(false);
+          return;
+        }
+        onClose();
+        return;
+      }
       if (
         e.key === 'ArrowLeft' ||
         e.key === 'ArrowRight' ||
@@ -2684,6 +2707,8 @@ export function VideoPlayerModal({
     onSwitchChannel,
     revealHud,
     seekBy,
+    showHud,
+    onClose,
     stopPlayback,
     subSearchOpen,
     toggleFullscreen,
