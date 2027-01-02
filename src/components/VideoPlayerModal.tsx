@@ -877,9 +877,25 @@ export function VideoPlayerModal({
       }
       revealHud();
     };
+    const onImstreamBack = (ev: Event) => {
+      if (showHud) {
+        ev.preventDefault();
+        if (hudTimerRef.current) {
+          window.clearTimeout(hudTimerRef.current);
+        }
+        setShowHud(false);
+        return;
+      }
+      ev.preventDefault();
+      onClose();
+    };
     window.addEventListener('keydown', onRemoteKey, true);
-    return () => window.removeEventListener('keydown', onRemoteKey, true);
-  }, [revealHud]);
+    window.addEventListener('imstream-back', onImstreamBack);
+    return () => {
+      window.removeEventListener('keydown', onRemoteKey, true);
+      window.removeEventListener('imstream-back', onImstreamBack);
+    };
+  }, [onClose, revealHud, showHud]);
   // Live EPG clock ticker (updates program progress bar every 30s)
   useEffect(() => {
     const id = window.setInterval(() => {
