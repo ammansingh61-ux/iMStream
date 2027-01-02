@@ -2618,6 +2618,17 @@ export function VideoPlayerModal({
         return;
       }
 
+      if (
+        e.key === 'ArrowLeft' ||
+        e.key === 'ArrowRight' ||
+        e.key === 'ArrowUp' ||
+        e.key === 'ArrowDown'
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+      }
+
       // When a player icon/button is focused on Fire Stick, let Arrow keys move the blue focus box freely
       if (isControlFocused && activeTag !== 'button' && (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
         return;
@@ -2675,7 +2686,16 @@ export function VideoPlayerModal({
     togglePlay,
     tracksDialogOpen,
   ]);
-
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    document.body.setAttribute('data-video-player-open', 'true');
+    return () => {
+      document.body.removeAttribute('data-video-player-open');
+      if (opener && opener.isConnected) {
+        requestAnimationFrame(() => opener.focus());
+      }
+    };
+  }, []);
   useEffect(() => {
     const onFsChange = () => {
       setIsFullscreen(Boolean(document.fullscreenElement));
