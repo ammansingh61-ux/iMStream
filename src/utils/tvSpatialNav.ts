@@ -362,4 +362,37 @@ export function initTvSpatialNavigation(): void {
     },
     true
   );
+    document.addEventListener(
+    'focusin',
+    (e) => {
+      const t = e.target as HTMLElement | null;
+      if (t && t.tagName === 'INPUT') {
+        t.setAttribute('enterkeyhint', 'search');
+      }
+    },
+    true
+  );
+  window.addEventListener(
+    'keydown',
+    (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (!t || t.tagName !== 'INPUT') return;
+      if (e.key === 'Enter' || e.keyCode === 13 || e.keyCode === 66) {
+        e.preventDefault();
+        t.blur();
+        const ir = t.getBoundingClientRect();
+        window.setTimeout(() => {
+          const btns = Array.from(
+            document.querySelectorAll<HTMLButtonElement>('button')
+          ).filter((b) => {
+            if (!isVisible(b)) return false;
+            const br = b.getBoundingClientRect();
+            return br.top >= ir.bottom - 4 && br.left >= ir.left - 80;
+          });
+          if (btns[0]) setTvFocus(btns[0]);
+        }, 80);
+      }
+    },
+    true
+  );
 }
