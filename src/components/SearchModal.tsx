@@ -128,7 +128,6 @@ export function SearchModal({
         <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
           <Search className="h-5 w-5 text-blue-400 shrink-0" />
           <input
-            autoFocus
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
