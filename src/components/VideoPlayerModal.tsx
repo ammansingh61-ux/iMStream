@@ -2617,7 +2617,18 @@ export function VideoPlayerModal({
       const isControlFocused =
         activeTag === 'button' || activeTag === 'a' || activeTag === 'select' || activeTag === 'input';
 
-      revealHud();
+       if (
+        e.key !== 'ArrowLeft' &&
+        e.key !== 'ArrowRight' &&
+        e.key !== 'ArrowUp' &&
+        e.key !== 'ArrowDown' &&
+        e.key !== 'Escape' &&
+        e.key !== 'Backspace' &&
+        e.key !== 'GoBack' &&
+        e.keyCode !== 4
+      ) {
+        revealHud();
+            }
 
       if (e.key === 'Enter') {
         if (!isControlFocused) {
