@@ -53,3 +53,41 @@ Recent Updates (January 1, 2027)
 • src/utils/tvSpatialNav.ts (lines 181–212): Scoped ArrowDown / ArrowUp inside [data-tv-channels] only when a next/previous channel exists (so pressing ArrowUp on the first channel falls through to Filter channels... / Search), and added column-aware .grid stepping so ArrowDown / ArrowUp moves smoothly across rows of Movies and TV Shows poster cards.
 • src/components/VideoPlayerModal.tsx (lines 2619–2651): Updated playback keydown handling so ArrowLeft / ArrowRight seeks -10s / +10s when canSeekVod is true or switches previous/next channel on Live TV (!canSeekVod), and ArrowUp / ArrowDown switches previous/next channel without pressing OK first.
 • src/services/licenseService.ts (lines 173–176): Passed { product_id: productId, license_key: licenseKey.trim() } as a plain object to CapacitorHttp.post in verifyGumroadLicenseRequest (DEFAULT_MASTER_UNLOCK_CODE remains '').
+
+02-01-2027
+
+Project: iMStream (repo: ammansingh61-ux/iMStream, branch: main, package: com.imstream.mediaplayer)
+
+Working rules / skills:
+- User edits on GitHub mobile web (not a coder).
+- Give one small edit at a time in plain, everyday language.
+- Always verify exact opening/closing braces { }, parentheses ( ), brackets [ ], quotes, and tags against screenshots before telling the user to commit.
+- Never modify toggleFullscreen or .github/workflows/build.yml line 59 (android:screenOrientation="fullSensor").
+
+Store & repo status:
+- Amazon Appstore: Version Code 5 (versionName 1.0) is LIVE. Plan is to bump versionCode from 5 to 6 in .github/workflows/build.yml after Fire TV Stick testing passes and upload Version Code 6 (Version Code 5 stays live during review).
+- Google Play: Closed testing - Alpha (14-day clock started Dec 27, 2026; runs through ~Jan 10, 2027) on the existing Google Groups track. Do NOT switch to email list.
+- Repo visibility: Keep ammansingh61-ux/iMStream PUBLIC until ~Jan 10, 2027 after updating the privacy policy URL in both Amazon Appstore and Google Play Console to https://ammansingh61-ux.github.io/iMStream-sample/privacy.html (keep iMStream-sample Public).
+
+Committed on main (latest fixes):
+1. .github/workflows/build.yml (line 409): NativePlayerPlugin setVolume updates activePlayer.setVolume(fv) on the UI thread alongside AudioManager.STREAM_MUSIC (line 59 fullSensor untouched).
+2. src/components/VideoPlayerModal.tsx:
+   - onRemoteKey (capture phase): Handles OK/Select/Accept/Space/13/23/66 by clicking active.closest('button') and refreshing the 10s revealHud timer (duplicate OK block removed from onKey).
+   - onImstreamBack: Closes subSearchOpen first, then tracksDialogOpen, then hides showHud, then calls onClose().
+   - toggleMute: Mutes/unmutes all <video>/<audio> elements and calls NativePlayer.setMuted and NativePlayer.setVolume({ level: targetPct }) (removed fallback call without level).
+   - onKey arrow navigation: Allows arrow keys while tracksDialogOpen/subSearchOpen is open, scopes queries to topmost [role="dialog"] when open, includes 'button, select' (so 1x speed dropdown is reachable), steps row-by-row (top -> middle -> bottom) on Up/Down, and ignores Up/Down when overlay is hidden (only Left/Right switch channels).
+   - Added role="dialog" on the tracksDialogOpen container.
+3. src/index.css (lines 321–334): Focused buttons inside [data-video-player-open="true"] use outline: none, border-color: transparent, background-color: rgba(255, 255, 255, 0.14), color: #ffffff, and box-shadow: inset 0 0 0 2px #ffffff, with ::before/::after cleared.
+4. src/utils/tvSpatialNav.ts:
+   - Syncs currentEl with document.activeElement on Enter/Select so first OK press clicks the focused item (including General in Settings).
+   - Sets enterkeyhint="search" on focused INPUT elements and blurs/moves focus to the first visible result button below on Enter (13/66).
+5. src/components/SettingsView.tsx: Remembers window.__lastSettingsSection when returning to overview (falling back to General on fresh open) and catches overview OK presses in capture phase.
+6. src/components/MediaDetailModal.tsx: Pinned Close details button with inline style={{ position: 'absolute', top: 16, right: 16, zIndex: 20 }}; starts focus on first Play button (skipping Close details) and restores focus to opener poster on close for Movies and TV Shows.
+7. src/components/SearchModal.tsx: Removed autoFocus from the Master Search input so the screen opens before the keyboard.
+8. src/components/PlaylistModal.tsx: Saves opener element on mount and restores focus to it on close (+ Add Source).
+
+Next step:
+- Confirm latest green GitHub Actions APK passes final Fire TV Stick check (bottom Pause/Mute focus styling across Live TV, Movies, and TV Shows, plus Back closing Select tracks first).
+- Bump versionCode from 5 to 6 in .github/workflows/build.yml (leaving line 59 fullSensor untouched) and upload Version Code 6 to Amazon Appstore.
+
+
