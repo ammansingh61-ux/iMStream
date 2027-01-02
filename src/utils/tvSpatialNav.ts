@@ -302,7 +302,6 @@ export function initTvSpatialNavigation(): void {
         lastMoveAt = now;
         handleArrow(dir);
         return;
-      }
 
       if (
         e.key === 'Enter' ||
