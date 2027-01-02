@@ -66,7 +66,25 @@ export function MediaDetailModal({
     seriesDetail && selectedSeason ? seriesDetail.seasons[selectedSeason] || [] : [];
 
   const isNative = Capacitor.isNativePlatform();
-
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    const id = window.setTimeout(() => {
+      const dlg = document.querySelector('[role="dialog"]');
+      if (!dlg) return;
+      const btns = Array.from(dlg.querySelectorAll<HTMLButtonElement>('button')).filter(
+        (b) => b.getAttribute('aria-label') !== 'Close details' && !b.disabled
+      );
+      const target =
+        btns.find((b) => /play/i.test(b.textContent || '')) || btns[0];
+      if (target) target.focus({ preventScroll: true });
+    }, 120);
+    return () => {
+      window.clearTimeout(id);
+      if (opener && opener.isConnected) {
+        window.setTimeout(() => opener.focus({ preventScroll: true }), 60);
+      }
+    };
+  }, []);
   return (
     <div
       className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm ${
