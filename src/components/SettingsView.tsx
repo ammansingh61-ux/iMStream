@@ -330,18 +330,40 @@ useEffect(() => {
             el.offsetParent !== null
           );
         });
+      const prevSection = (window as any).__lastSettingsSection as string | undefined;
+      (window as any).__lastSettingsSection = section;
+      const prevLabel =
+        prevSection && prevSection !== 'overview'
+          ? prevSection.replace(/[^a-z0-9]/gi, '')
+          : '';
       const firstOption =
         (section === 'overview'
-          ? visible.find(
+          ? (prevLabel
+              ? visible.find(
+                  (el) =>
+                    el.tagName === 'BUTTON' &&
+                    (el.textContent || '')
+                      .replace(/[^a-z0-9]/gi, '')
+                      .toLowerCase()
+                      .includes(prevLabel.toLowerCase())
+                )
+              : undefined) ||
+            visible.find(
               (el) =>
                 el.tagName === 'BUTTON' &&
                 /\bGeneral\b/i.test((el.textContent || '').trim())
             )
           : undefined) || visible[0];
-      firstOption?.focus({ preventScroll: true });
+      if (firstOption) {
+        if (document.activeElement === firstOption) {
+          firstOption.blur();
+        }
+        firstOption.focus({ preventScroll: true });
+        firstOption.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      }
     }, 180);
-      return () => window.clearTimeout(id);
-    }, [section]);
+    return () => window.clearTimeout(id);
+  }, [section]);
   const handleCopyDiagnosticReport = async () => {
     const report = buildDiagnosticReport({
       platformLabel: isNative ? 'Native Android / Capacitor' : 'Web Browser',
