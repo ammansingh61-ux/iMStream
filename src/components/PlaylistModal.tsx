@@ -485,7 +485,14 @@ export function PlaylistModal({
       setLoading(false);
     }
   };
-
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    return () => {
+      if (opener && opener.isConnected) {
+        window.setTimeout(() => opener.focus({ preventScroll: true }), 60);
+      }
+    };
+  }, []);
   return (
     <div
       className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-sm ${
