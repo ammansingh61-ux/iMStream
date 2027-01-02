@@ -855,6 +855,26 @@ export function VideoPlayerModal({
       ) {
         return;
       }
+      if (
+        e.key === 'Enter' ||
+        e.key === 'Select' ||
+        e.key === 'Accept' ||
+        e.key === ' ' ||
+        e.keyCode === 13 ||
+        e.keyCode === 23 ||
+        e.keyCode === 66
+      ) {
+        const active = document.activeElement as HTMLElement | null;
+        const btn = active ? (active.closest('button') as HTMLButtonElement | null) : null;
+        if (btn && btn.offsetParent !== null && !btn.disabled) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          btn.click();
+          revealHud();
+          return;
+        }
+      }
       revealHud();
     };
     window.addEventListener('keydown', onRemoteKey, true);
