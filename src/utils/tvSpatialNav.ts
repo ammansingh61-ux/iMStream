@@ -294,15 +294,16 @@ export function initTvSpatialNavigation(): void {
       (e: KeyboardEvent) => {
         if (document.querySelector('[data-video-player-open="true"]')) return;
         const dir = mapDir(e);
-        e.preventDefault();
-        e.stopPropagation();
-        e.stopImmediatePropagation();
-        const now = performance.now();
-        if (now - lastMoveAt < 90) return;
-        lastMoveAt = now;
-        handleArrow(dir);
-        return;
-
+        if (dir) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          const now = performance.now();
+          if (now - lastMoveAt < 90) return;
+          lastMoveAt = now;
+          handleArrow(dir);
+          return;
+        }
       if (
         e.key === 'Enter' ||
         e.key === ' ' ||
